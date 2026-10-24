@@ -1,0 +1,19 @@
+# Dependencies (large, and can be re-installed with npm install)
+node_modules/
+
+# Secrets: NEVER upload these to GitHub
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
