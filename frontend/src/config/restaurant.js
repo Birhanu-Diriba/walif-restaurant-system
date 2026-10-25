@@ -2,7 +2,7 @@
 // In Phase 5, the owner will edit these from the dashboard and they will
 // come from MongoDB instead. For now, one file keeps everything in one place.
 export const restaurant = {
-  name: 'Sample Restaurant',            // TODO: replace with the real name
+  name: 'Walif Restaurant',            // TODO: replace with the real name
   tagline: 'Authentic Ethiopian flavors, served with love',
   phone: '+251 911 000 000',            // sample number
   email: 'info@example.com',            // sample email
