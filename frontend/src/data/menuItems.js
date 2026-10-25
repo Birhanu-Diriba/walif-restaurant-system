@@ -8,7 +8,7 @@ export const menuItems = [
     category: 'Meat',
     description: 'Spicy chicken stew simmered with berbere and a boiled egg, served with enjera.',
     price: 450,
-    image: '/images/doro-wat.jfif',
+    image: '/images/doro-wat.jpg',
     available: true,
     featured: true,
   },
