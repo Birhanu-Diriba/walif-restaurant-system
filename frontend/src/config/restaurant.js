@@ -8,8 +8,17 @@ export const restaurant = {
   address: 'Bole Road, Addis Ababa, Ethiopia',  // sample address
   timezone: 'Africa/Addis_Ababa',
 
+  // Social media links. Leave a value as '' to hide that icon.
+  // These are SAMPLE addresses: replace them with Walif's real pages.
+  social: {
+    facebook: 'https://facebook.com/',
+    instagram: 'https://instagram.com/',
+    tiktok: 'https://tiktok.com/',
+    telegram: 'https://t.me/',
+    youtube: '',
+  },
+
   // day: 0 = Sunday ... 6 = Saturday. open/close are 24-hour "HH:MM".
-  // Set closed: true for a day off.
   hours: [
     { day: 0, label: 'Sunday', open: '09:00', close: '23:00', closed: false },
     { day: 1, label: 'Monday', open: '08:00', close: '22:00', closed: false },
