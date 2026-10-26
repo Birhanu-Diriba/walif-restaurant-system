@@ -1,16 +1,25 @@
 @import "tailwindcss";
 
-/* Brand colors. Tailwind turns each one into classes like bg-brand-gold
-   and text-brand-gold. To rebrand for a client, change only these values. */
+/* Brand colors. Same names as before, so no component needs to change.
+   To rebrand for a client, edit only these values. */
 @theme {
-  --color-brand-dark: #1a1a1a;
-  --color-brand-card: #262626;
-  --color-brand-gold: #d4a63a;
-  --color-brand-gold-light: #e8c36a;
-  --color-brand-cream: #f5efe6;
+  --color-brand-dark: #120d0a;        /* espresso black */
+  --color-brand-card: #1f1612;        /* warm dark brown */
+  --color-brand-gold: #e0a526;        /* saffron gold */
+  --color-brand-gold-light: #f2c75c;  /* hover gold */
+  --color-brand-cream: #f7efe3;       /* warm cream text */
+  --color-brand-red: #b3261e;         /* berbere red accent */
+  --color-brand-green: #2f7d4f;       /* injera-green accent */
+
+  --font-display: "Playfair Display", Georgia, serif;
 }
 
 body {
   background-color: var(--color-brand-dark);
   color: var(--color-brand-cream);
+}
+
+/* Elegant serif headings; body text stays clean and readable */
+h1, h2, h3 {
+  font-family: var(--font-display);
 }
