@@ -1,4 +1,5 @@
 import { restaurant } from '../config/restaurant'
+import { formatTime } from '../utils/hours'
 
 function Footer() {
   return (
@@ -29,9 +30,9 @@ function Footer() {
         <div>
           <h3 className="font-semibold text-brand-gold">Opening Hours</h3>
           <ul className="mt-2 space-y-1 text-brand-cream/80">
-            {restaurant.openingHours.map((item) => (
-              <li key={item.day}>
-                {item.day}: {item.hours}
+            {restaurant.hours.map((h) => (
+              <li key={h.day}>
+                {h.label}: {h.closed ? 'Closed' : `${formatTime(h.open)} - ${formatTime(h.close)}`}
               </li>
             ))}
           </ul>
