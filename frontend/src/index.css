@@ -1,17 +1,60 @@
 @import "tailwindcss";
 
-/* Brand colors. Same names as before, so no component needs to change.
-   To rebrand for a client, edit only these values. */
+/* Default theme (A: Berbere & Gold). Tailwind creates classes like bg-brand-gold from these. */
 @theme {
-  --color-brand-dark: #120d0a;        /* espresso black */
-  --color-brand-card: #1f1612;        /* warm dark brown */
-  --color-brand-gold: #e0a526;        /* saffron gold */
-  --color-brand-gold-light: #f2c75c;  /* hover gold */
-  --color-brand-cream: #f7efe3;       /* warm cream text */
-  --color-brand-red: #b3261e;         /* berbere red accent */
-  --color-brand-green: #2f7d4f;       /* injera-green accent */
+  --color-brand-dark: var(--c-dark, #120d0a);
+  --color-brand-card: var(--c-card, #1f1612);
+  --color-brand-gold: var(--c-gold, #e0a526);
+  --color-brand-gold-light: var(--c-gold-light, #f2c75c);
+  --color-brand-cream: var(--c-cream, #f7efe3);
+  --color-brand-red: var(--c-red, #b3261e);
+  --color-brand-green: var(--c-green, #2f7d4f);
 
   --font-display: "Playfair Display", Georgia, serif;
+}
+
+/* B: Emerald & Gold */
+:root[data-theme="emerald"] {
+  --c-dark: #07130e;
+  --c-card: #0f2219;
+  --c-gold: #e5b53b;
+  --c-gold-light: #f5d06f;
+  --c-cream: #f4f1e8;
+  --c-red: #c0392b;
+  --c-green: #2e8b57;
+}
+
+/* C: Midnight & Amber */
+:root[data-theme="midnight"] {
+  --c-dark: #0b0f1a;
+  --c-card: #151b2b;
+  --c-gold: #f59e0b;
+  --c-gold-light: #fbbf24;
+  --c-cream: #f1f5f9;
+  --c-red: #dc2626;
+  --c-green: #16a34a;
+}
+
+/* D: Burgundy & Rose Gold */
+:root[data-theme="burgundy"] {
+  --c-dark: #170a0e;
+  --c-card: #26121a;
+  --c-gold: #d9a38f;
+  --c-gold-light: #ecc3b2;
+  --c-cream: #f8ece8;
+  --c-red: #a3153a;
+  --c-green: #3d8b63;
+}
+
+/* E: Light & Warm (a bright theme) */
+:root[data-theme="light"] {
+  --c-dark: #faf5ec;
+  --c-card: #ffffff;
+  --c-gold: #a8731a;
+  --c-gold-light: #8a5d10;
+  --c-cream: #2a1d12;
+  --c-red: #b3261e;
+  --c-green: #2f7d4f;
 }
 
 body {
@@ -19,7 +62,6 @@ body {
   color: var(--color-brand-cream);
 }
 
-/* Elegant serif headings; body text stays clean and readable */
 h1, h2, h3 {
   font-family: var(--font-display);
 }

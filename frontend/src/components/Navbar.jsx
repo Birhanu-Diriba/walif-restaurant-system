@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { restaurant } from '../config/restaurant'
+import ThemeSwitcher from './ThemeSwitcher'
 
 const links = [
   { to: '/', label: 'Home' },
@@ -26,20 +27,26 @@ function Navbar() {
           {restaurant.name}
         </Link>
 
+        {/* Desktop links */}
         <div className="hidden items-center gap-8 md:flex">
           {links.map((link) => (
             <NavLink key={link.to} to={link.to} end className={linkClass}>
               {link.label}
             </NavLink>
           ))}
+
           <Link
             to="/contact"
             className="rounded-lg bg-brand-gold px-5 py-2 font-semibold text-brand-dark transition hover:bg-brand-gold-light"
           >
             Reserve a Table
           </Link>
+
+          {/* ThemeSwitcher now FOLLOWS the Reserve button (desktop) */}
+          <ThemeSwitcher />
         </div>
 
+        {/* Hamburger button (phones) */}
         <button
           type="button"
           className="rounded-md p-2 text-brand-cream md:hidden"
@@ -51,6 +58,7 @@ function Navbar() {
         </button>
       </nav>
 
+      {/* Mobile menu */}
       {open && (
         <div className="flex flex-col gap-4 border-t border-brand-gold/20 px-4 py-4 md:hidden">
           {links.map((link) => (
@@ -64,6 +72,7 @@ function Navbar() {
               {link.label}
             </NavLink>
           ))}
+
           <Link
             to="/contact"
             onClick={() => setOpen(false)}
@@ -71,6 +80,9 @@ function Navbar() {
           >
             Reserve a Table
           </Link>
+
+          {/* ThemeSwitcher now FOLLOWS the Reserve button (mobile) */}
+          <ThemeSwitcher />
         </div>
       )}
     </header>
