@@ -1,12 +1,13 @@
 import Hero from '../components/Hero'
 import FeaturedDishes from '../components/FeaturedDishes'
+import SpecialOffers from '../components/SpecialOffers'
 
-// Homepage: sections are stacked here, top to bottom.
 function Home() {
   return (
     <>
       <Hero />
       <FeaturedDishes />
+      <SpecialOffers />
     </>
   )
 }
