@@ -1,28 +1,30 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import FoodCard from './FoodCard'
-import { menuItems } from '../data/menuItems'
+import { fetchMenuItems } from '../services/api'
 
-// Shows only the dishes the owner marked as featured (and still available).
 function FeaturedDishes() {
-  const featured = menuItems.filter((item) => item.featured && item.available)
+  const [featured, setFeatured] = useState([])
 
-  // If nothing is featured, show nothing instead of an empty section.
+  // Ask the backend once, then keep only featured dishes that are in stock.
+  useEffect(() => {
+    fetchMenuItems()
+      .then((items) => setFeatured(items.filter((i) => i.featured && i.available)))
+      .catch(() => setFeatured([])) // on failure, hide the section quietly
+  }, [])
+
   if (featured.length === 0) return null
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-16">
       <div className="text-center">
-        <p className="text-sm uppercase tracking-[0.3em] text-brand-gold">
-          Chef&apos;s Selection
-        </p>
-        <h2 className="mt-2 text-3xl font-bold text-brand-cream md:text-4xl">
-          Featured Dishes
-        </h2>
+        <p className="text-sm uppercase tracking-[0.3em] text-brand-gold">Chef&apos;s Selection</p>
+        <h2 className="mt-2 text-3xl font-bold text-brand-cream md:text-4xl">Featured Dishes</h2>
       </div>
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {featured.map((item) => (
-          <FoodCard key={item.id} item={item} />
+          <FoodCard key={item._id} item={item} />
         ))}
       </div>
 
