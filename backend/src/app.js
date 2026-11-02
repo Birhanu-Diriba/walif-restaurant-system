@@ -2,6 +2,7 @@ import express from 'express'
 import cors from 'cors'
 import menuRoutes from './routes/menuRoutes.js'
 import { notFound, errorHandler } from './middleware/errorHandler.js'
+import authRoutes from './routes/authRoutes.js'
 
 const app = express()
 
@@ -15,6 +16,7 @@ app.get('/api/health', (req, res) => {
 // All menu routes live under /api/menu
 app.use('/api/menu', menuRoutes)
 
+app.use('/api/auth', authRoutes)
 // These two MUST come last.
 app.use(notFound)
 app.use(errorHandler)
