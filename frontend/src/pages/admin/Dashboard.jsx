@@ -30,9 +30,20 @@ function Dashboard() {
         </div>
       </div>
 
-      <p className="mt-10 rounded-xl border border-brand-gold/20 bg-brand-card p-6 text-brand-cream/80">
+      {/* <p className="mt-10 rounded-xl border border-brand-gold/20 bg-brand-card p-6 text-brand-cream/80">
         Menu, reservation, and settings tools will appear here in the next steps.
-      </p>
+      </p> */
+      
+      <div className="mt-10 grid gap-4 sm:grid-cols-2">
+  <Link
+    to="/admin/menu"
+    className="rounded-xl border border-brand-gold/20 bg-brand-card p-6 transition hover:border-brand-gold"
+  >
+    <h2 className="text-xl font-semibold text-brand-gold">Menu</h2>
+    <p className="mt-2 text-brand-cream/70">Add, edit, hide, or feature dishes.</p>
+  </Link>
+</div>
+      }
     </main>
   )
 }

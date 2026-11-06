@@ -6,7 +6,7 @@ import Menu from './pages/Menu'
 import Contact from './pages/Contact'
 import AdminLogin from './pages/admin/AdminLogin'
 import Dashboard from './pages/admin/Dashboard'
-
+import MenuManager from './pages/admin/MenuManager'
 function App() {
   return (
     <Routes>
@@ -19,6 +19,7 @@ function App() {
 
       {/* Private owner area: no navbar or footer */}
       <Route path="/admin/login" element={<AdminLogin />} />
+      <Route path="/admin/menu" element={<MenuManager />} />
       <Route element={<ProtectedRoute />}>
         <Route path="/admin" element={<Dashboard />} />
       </Route>

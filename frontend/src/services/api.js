@@ -27,3 +27,27 @@ export async function loginRequest(email, password) {
   }
   return data
 }
+
+// Helper for owner-only requests. Sends the token and returns JSON or throws a readable error.
+async function authRequest(path, method, token, body) {
+  let response
+  try {
+    response = await fetch(`${API_URL}${path}`, {
+      method,
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    })
+  } catch {
+    throw new Error('Cannot reach the server. Please try again.')
+  }
+  const data = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(data.message || 'Request failed')
+  return data
+}
+
+export const createMenuItem = (token, item) => authRequest('/api/menu', 'POST', token, item)
+export const updateMenuItem = (token, id, changes) => authRequest(`/api/menu/${id}`, 'PUT', token, changes)
+export const deleteMenuItem = (token, id) => authRequest(`/api/menu/${id}`, 'DELETE', token)
