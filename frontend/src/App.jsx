@@ -8,6 +8,8 @@ import AdminLogin from './pages/admin/AdminLogin'
 import Dashboard from './pages/admin/Dashboard'
 import MenuManager from './pages/admin/MenuManager'
 import MenuForm from './pages/admin/MenuForm'
+import SettingsForm from './pages/admin/SettingsForm'
+
 function App() {
   return (
     <Routes>
@@ -20,11 +22,14 @@ function App() {
 
       {/* Private owner area: no navbar or footer */}
       <Route path="/admin/login" element={<AdminLogin />} />
-      <Route path="/admin/menu" element={<MenuManager />} />
-      <Route path="/admin/menu/new" element={<MenuForm />} />
-<Route path="/admin/menu/:id/edit" element={<MenuForm />} />
+
+      {/* Everything inside this block requires login */}
       <Route element={<ProtectedRoute />}>
         <Route path="/admin" element={<Dashboard />} />
+        <Route path="/admin/menu" element={<MenuManager />} />
+        <Route path="/admin/menu/new" element={<MenuForm />} />
+        <Route path="/admin/menu/:id/edit" element={<MenuForm />} />
+        <Route path="/admin/settings" element={<SettingsForm />} />
       </Route>
     </Routes>
   )

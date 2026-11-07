@@ -71,3 +71,11 @@ export async function uploadImage(token, file) {
   if (!response.ok) throw new Error(data.message || 'Upload failed')
   return data.url
 }
+
+export async function fetchSettings() {
+  const response = await fetch(`${API_URL}/api/settings`)
+  if (!response.ok) throw new Error('Could not load settings')
+  return response.json()
+}
+
+export const updateSettings = (token, settings) => authRequest('/api/settings', 'PUT', token, settings)
