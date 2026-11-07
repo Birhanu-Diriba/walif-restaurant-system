@@ -3,12 +3,12 @@ import cors from 'cors'
 import menuRoutes from './routes/menuRoutes.js'
 import { notFound, errorHandler } from './middleware/errorHandler.js'
 import authRoutes from './routes/authRoutes.js'
-
+import uploadRoutes from './routes/uploadRoutes.js'
 const app = express()
 
 app.use(cors({ origin: process.env.CLIENT_URL }))
 app.use(express.json())
-
+app.use('/api/upload', uploadRoutes)
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Walif Restaurant API is running' })
 })

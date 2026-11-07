@@ -52,9 +52,18 @@ function MenuManager() {
     <main className="mx-auto max-w-6xl px-4 py-12">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl font-bold text-brand-gold">Menu Manager</h1>
-        <Link to="/admin" className="text-brand-cream/70 hover:text-brand-gold">
-          &larr; Dashboard
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link to="/admin" className="text-brand-cream/70 hover:text-brand-gold">
+            &larr; Dashboard
+          </Link>
+          {/* NEW: add a dish */}
+          <Link
+            to="/admin/menu/new"
+            className="rounded-lg bg-brand-gold px-5 py-2 font-semibold text-brand-dark hover:bg-brand-gold-light"
+          >
+            + Add Dish
+          </Link>
+        </div>
       </div>
 
       {message && (
@@ -101,6 +110,13 @@ function MenuManager() {
                     />
                   </td>
                   <td className="p-3">
+                    {/* NEW: edit a dish */}
+                    <Link
+                      to={`/admin/menu/${item._id}/edit`}
+                      className="mr-4 text-brand-gold hover:underline"
+                    >
+                      Edit
+                    </Link>
                     <button
                       type="button"
                       onClick={() => remove(item)}

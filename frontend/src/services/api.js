@@ -51,3 +51,23 @@ async function authRequest(path, method, token, body) {
 export const createMenuItem = (token, item) => authRequest('/api/menu', 'POST', token, item)
 export const updateMenuItem = (token, id, changes) => authRequest(`/api/menu/${id}`, 'PUT', token, changes)
 export const deleteMenuItem = (token, id) => authRequest(`/api/menu/${id}`, 'DELETE', token)
+
+// Uploads one image file. Returns the web address of the stored image.
+export async function uploadImage(token, file) {
+  const formData = new FormData()
+  formData.append('image', file)
+
+  let response
+  try {
+    response = await fetch(`${API_URL}/api/upload`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: formData,
+    })
+  } catch {
+    throw new Error('Cannot reach the server. Please try again.')
+  }
+  const data = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(data.message || 'Upload failed')
+  return data.url
+}
