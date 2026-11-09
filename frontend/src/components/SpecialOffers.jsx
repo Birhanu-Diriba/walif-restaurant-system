@@ -1,17 +1,6 @@
-import { offers } from '../data/offers'
+import { useEffect, useState } from 'react'
+import { fetchPromotions } from '../services/api'
 import { formatCurrency } from '../utils/formatCurrency'
-
-// Today's date in Addis Ababa as "YYYY-MM-DD" (en-CA gives that format).
-function todayInAddis() {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Addis_Ababa' }).format(new Date())
-}
-
-// An offer shows only if it is switched on and not expired.
-function isLive(offer) {
-  if (!offer.active) return false
-  if (!offer.validUntil) return true
-  return offer.validUntil >= todayInAddis()
-}
 
 function discountLabel(offer) {
   return offer.discountType === 'percent'
@@ -20,8 +9,15 @@ function discountLabel(offer) {
 }
 
 function SpecialOffers() {
-  const liveOffers = offers.filter(isLive)
-  if (liveOffers.length === 0) return null
+  const [offers, setOffers] = useState([])
+
+  useEffect(() => {
+    fetchPromotions()
+      .then(setOffers)
+      .catch(() => setOffers([])) // on failure, hide the section quietly
+  }, [])
+
+  if (offers.length === 0) return null
 
   return (
     <section className="border-y border-brand-gold/20 bg-brand-card">
@@ -32,13 +28,13 @@ function SpecialOffers() {
         </div>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {liveOffers.map((offer) => (
-            <article key={offer.id} className="rounded-xl border border-brand-gold/30 bg-brand-dark p-6">
+          {offers.map((offer) => (
+            <article key={offer._id} className="rounded-xl border border-brand-gold/30 bg-brand-dark p-6">
               <span className="inline-block rounded-full bg-brand-red px-3 py-1 text-xs font-bold text-white">
                 {discountLabel(offer)}
               </span>
               <h3 className="mt-4 text-xl font-semibold text-brand-gold">{offer.title}</h3>
-              <p className="mt-2 text-brand-cream/80">{offer.description}</p>
+              {offer.description && <p className="mt-2 text-brand-cream/80">{offer.description}</p>}
               {offer.validUntil && (
                 <p className="mt-3 text-xs text-brand-cream/60">Valid until {offer.validUntil}</p>
               )}

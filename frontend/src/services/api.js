@@ -79,3 +79,13 @@ export async function fetchSettings() {
 }
 
 export const updateSettings = (token, settings) => authRequest('/api/settings', 'PUT', token, settings)
+export async function fetchPromotions() {
+  const response = await fetch(`${API_URL}/api/promotions`)
+  if (!response.ok) throw new Error('Could not load offers')
+  return response.json()
+}
+
+export const fetchAllPromotions = (token) => authRequest('/api/promotions/all', 'GET', token)
+export const createPromotion = (token, p) => authRequest('/api/promotions', 'POST', token, p)
+export const updatePromotion = (token, id, changes) => authRequest(`/api/promotions/${id}`, 'PUT', token, changes)
+export const deletePromotion = (token, id) => authRequest(`/api/promotions/${id}`, 'DELETE', token)

@@ -9,27 +9,26 @@ import Dashboard from './pages/admin/Dashboard'
 import MenuManager from './pages/admin/MenuManager'
 import MenuForm from './pages/admin/MenuForm'
 import SettingsForm from './pages/admin/SettingsForm'
+import PromotionsManager from './pages/admin/PromotionsManager'
 
 function App() {
   return (
     <Routes>
-      {/* Public pages share the navbar and footer */}
       <Route element={<PublicLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/menu" element={<Menu />} />
         <Route path="/contact" element={<Contact />} />
       </Route>
 
-      {/* Private owner area: no navbar or footer */}
       <Route path="/admin/login" element={<AdminLogin />} />
 
-      {/* Everything inside this block requires login */}
       <Route element={<ProtectedRoute />}>
         <Route path="/admin" element={<Dashboard />} />
         <Route path="/admin/menu" element={<MenuManager />} />
         <Route path="/admin/menu/new" element={<MenuForm />} />
         <Route path="/admin/menu/:id/edit" element={<MenuForm />} />
         <Route path="/admin/settings" element={<SettingsForm />} />
+        <Route path="/admin/offers" element={<PromotionsManager />} />
       </Route>
     </Routes>
   )
