@@ -5,12 +5,13 @@ import { notFound, errorHandler } from './middleware/errorHandler.js'
 import authRoutes from './routes/authRoutes.js'
 import uploadRoutes from './routes/uploadRoutes.js'
 import settingsRoutes from './routes/settingsRoutes.js'
-
+import promotionRoutes from './routes/promotionRoutes.js'
 const app = express()
 
 app.use(cors({ origin: process.env.CLIENT_URL }))
 app.use(express.json())
 app.use('/api/upload', uploadRoutes)
+app.use('/api/promotions', promotionRoutes)
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Walif Restaurant API is running' })
 })
@@ -19,6 +20,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/menu', menuRoutes)
 app.use('/api/settings', settingsRoutes)
 app.use('/api/auth', authRoutes)
+app.use('/api/promotions', promotionRoutes)
 // These two MUST come last.
 app.use(notFound)
 app.use(errorHandler)
