@@ -1,5 +1,10 @@
 import mongoose from 'mongoose'
 
+// Today's date in Addis Ababa as YYYY-MM-DD.
+function todayInAddis() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Addis_Ababa' }).format(new Date())
+}
+
 const promotionSchema = new mongoose.Schema(
   {
     title: { type: String, required: [true, 'Title is required'], trim: true, maxlength: 100 },
@@ -18,10 +23,17 @@ const promotionSchema = new mongoose.Schema(
   { timestamps: true }
 )
 
-// A percent discount cannot exceed 100.
 promotionSchema.pre('validate', function () {
+  // A percent discount cannot exceed 100.
   if (this.discountType === 'percent' && this.discountValue > 100) {
     this.invalidate('discountValue', 'Percent discount cannot be more than 100')
+  }
+  // Reject a past end date, but only when the date is new or being changed.
+  // This way you can still switch an already-expired offer on or off.
+  if (this.validUntil && (this.isNew || this.isModified('validUntil'))) {
+    if (this.validUntil < todayInAddis()) {
+      this.invalidate('validUntil', 'The end date cannot be in the past')
+    }
   }
 })
 
