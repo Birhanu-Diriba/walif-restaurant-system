@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
-import { restaurant } from '../config/restaurant'
+import { useSettings } from '../context/SettingsContext'
 
 // Big banner at the top of the homepage.
 function Hero() {
+  const restaurant = useSettings()
+
   return (
     <section className="bg-brand-card">
       <div className="mx-auto max-w-6xl px-4 py-24 text-center md:py-36">

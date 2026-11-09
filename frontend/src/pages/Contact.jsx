@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { restaurant } from '../config/restaurant'
+import { useSettings } from '../context/SettingsContext'
 import { formatTime } from '../utils/hours'
 import SocialLinks from '../components/SocialLinks'
 
@@ -10,16 +10,15 @@ function isValidEthiopianPhone(value) {
 }
 
 function Contact() {
+  const restaurant = useSettings()
   const [form, setForm] = useState({ name: '', phone: '', email: '', message: '' })
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
 
-  // Update one field as the user types.
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value })
   }
 
-  // Check every field and return an object of error messages.
   function validate() {
     const found = {}
     if (form.name.trim().length < 2) found.name = 'Please enter your name.'
@@ -36,7 +35,7 @@ function Contact() {
   }
 
   function handleSubmit(e) {
-    e.preventDefault() // stop the browser from reloading the page
+    e.preventDefault()
     const found = validate()
     setErrors(found)
     setSubmitted(Object.keys(found).length === 0)
@@ -68,7 +67,6 @@ function Contact() {
               </a>
             </p>
 
-            {/* NEW: social media icons */}
             <h3 className="mt-6 font-semibold text-brand-cream">Follow us</h3>
             <SocialLinks className="mt-3" />
           </div>

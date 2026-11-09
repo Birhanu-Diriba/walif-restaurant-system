@@ -1,7 +1,6 @@
 import { FaFacebookF, FaInstagram, FaTiktok, FaTelegramPlane, FaYoutube } from 'react-icons/fa'
-import { restaurant } from '../config/restaurant'
+import { useSettings } from '../context/SettingsContext'
 
-// Each platform: the icon component and a readable name for screen readers.
 const platforms = {
   facebook: { Icon: FaFacebookF, label: 'Facebook' },
   instagram: { Icon: FaInstagram, label: 'Instagram' },
@@ -11,6 +10,8 @@ const platforms = {
 }
 
 function SocialLinks({ className = '' }) {
+  const restaurant = useSettings()
+
   // Keep only platforms that have a link filled in and that we know how to draw.
   const active = Object.entries(restaurant.social || {}).filter(
     ([name, url]) => url && platforms[name]

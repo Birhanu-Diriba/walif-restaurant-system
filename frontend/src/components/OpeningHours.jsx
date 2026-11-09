@@ -1,7 +1,8 @@
-import { restaurant } from '../config/restaurant'
+import { useSettings } from '../context/SettingsContext'
 import { formatTime, isOpenNow, todayIndex } from '../utils/hours'
 
 function OpeningHours() {
+  const restaurant = useSettings()
   const open = isOpenNow(restaurant.hours, restaurant.timezone)
   const today = todayIndex(restaurant.timezone)
 
@@ -54,9 +55,6 @@ function OpeningHours() {
             <a href={`mailto:${restaurant.email}`} className="text-brand-cream hover:text-brand-gold">
               {restaurant.email}
             </a>
-          </p>
-          <p className="mt-6 text-xs text-brand-cream/50">
-            Sample details. The owner will enter the real address, phone, and hours.
           </p>
         </div>
       </div>

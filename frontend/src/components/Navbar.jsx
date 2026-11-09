@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { restaurant } from '../config/restaurant'
+import { useSettings } from '../context/SettingsContext'
 import ThemeSwitcher from './ThemeSwitcher'
 
 const links = [
@@ -10,6 +10,7 @@ const links = [
 ]
 
 function Navbar() {
+  const restaurant = useSettings()
   const [open, setOpen] = useState(false)
 
   const linkClass = ({ isActive }) =>
@@ -42,7 +43,6 @@ function Navbar() {
             Reserve a Table
           </Link>
 
-          {/* ThemeSwitcher now FOLLOWS the Reserve button (desktop) */}
           <ThemeSwitcher />
         </div>
 
@@ -81,7 +81,6 @@ function Navbar() {
             Reserve a Table
           </Link>
 
-          {/* ThemeSwitcher now FOLLOWS the Reserve button (mobile) */}
           <ThemeSwitcher />
         </div>
       )}
