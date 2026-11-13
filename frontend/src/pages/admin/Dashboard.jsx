@@ -54,7 +54,13 @@ function Dashboard() {
   <h2 className="text-xl font-semibold text-brand-gold">Special Offers</h2>
   <p className="mt-2 text-brand-cream/70">Create, edit, or switch off promotions.</p>
 </Link>
-
+<Link
+  to="/admin/reservations"
+  className="rounded-xl border border-brand-gold/20 bg-brand-card p-6 transition hover:border-brand-gold"
+>
+  <h2 className="text-xl font-semibold text-brand-gold">Reservations</h2>
+  <p className="mt-2 text-brand-cream/70">Confirm, reject, or cancel table requests.</p>
+</Link>
 
       </div>
     </main>
