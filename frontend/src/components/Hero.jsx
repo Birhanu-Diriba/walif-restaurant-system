@@ -20,7 +20,7 @@ function Hero() {
 
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Link
-            to="/contact"
+            to="/reserve"
             className="rounded-lg bg-brand-gold px-8 py-3 font-semibold text-brand-dark transition hover:bg-brand-gold-light"
           >
             Reserve a Table

@@ -10,7 +10,7 @@ import MenuManager from './pages/admin/MenuManager'
 import MenuForm from './pages/admin/MenuForm'
 import SettingsForm from './pages/admin/SettingsForm'
 import PromotionsManager from './pages/admin/PromotionsManager'
-
+import Reserve from './pages/Reserve'
 function App() {
   return (
     <Routes>
@@ -18,6 +18,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/menu" element={<Menu />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/reserve" element={<Reserve />} />
       </Route>
 
       <Route path="/admin/login" element={<AdminLogin />} />

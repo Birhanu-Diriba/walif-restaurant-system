@@ -89,3 +89,20 @@ export const fetchAllPromotions = (token) => authRequest('/api/promotions/all', 
 export const createPromotion = (token, p) => authRequest('/api/promotions', 'POST', token, p)
 export const updatePromotion = (token, id, changes) => authRequest(`/api/promotions/${id}`, 'PUT', token, changes)
 export const deletePromotion = (token, id) => authRequest(`/api/promotions/${id}`, 'DELETE', token)
+
+// Sends a reservation request. Returns { message, reference, status } or throws a readable error.
+export async function createReservation(data) {
+  let response
+  try {
+    response = await fetch(`${API_URL}/api/reservations`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    })
+  } catch {
+    throw new Error('Cannot reach the server. Please call us to reserve.')
+  }
+  const result = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(result.message || 'Could not send the request')
+  return result
+}

@@ -37,7 +37,7 @@ function Navbar() {
           ))}
 
           <Link
-            to="/contact"
+            to="/reserve"
             className="rounded-lg bg-brand-gold px-5 py-2 font-semibold text-brand-dark transition hover:bg-brand-gold-light"
           >
             Reserve a Table
@@ -74,7 +74,7 @@ function Navbar() {
           ))}
 
           <Link
-            to="/contact"
+            to="/reserve"
             onClick={() => setOpen(false)}
             className="rounded-lg bg-brand-gold px-5 py-2 text-center font-semibold text-brand-dark"
           >
