@@ -19,6 +19,9 @@ const settingsSchema = new mongoose.Schema(
     email: { type: String, trim: true, lowercase: true, default: '' },
     address: { type: String, trim: true, maxlength: 300, default: '' },
     timezone: { type: String, default: 'Africa/Addis_Ababa' },
+        // Maximum guests the restaurant can seat at one reservation time slot.
+    reservationCapacity: { type: Number, default: 40, min: [1, 'Capacity must be at least 1'] },
+    
     social: {
       facebook: { type: String, trim: true, default: '' },
       instagram: { type: String, trim: true, default: '' },
