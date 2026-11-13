@@ -1,6 +1,13 @@
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 
+const cards = [
+  { to: '/admin/reservations', title: 'Reservations', text: 'Confirm, reject, or cancel table requests.' },
+  { to: '/admin/menu', title: 'Menu', text: 'Add, edit, hide, or feature dishes.' },
+  { to: '/admin/offers', title: 'Special Offers', text: 'Create, edit, or switch off promotions.' },
+  { to: '/admin/settings', title: 'Restaurant Settings', text: 'Name, contact details, hours, and social links.' },
+]
+
 function Dashboard() {
   const { user, logout } = useAuth()
 
@@ -31,37 +38,16 @@ function Dashboard() {
       </div>
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2">
-        <Link
-          to="/admin/menu"
-          className="rounded-xl border border-brand-gold/20 bg-brand-card p-6 transition hover:border-brand-gold"
-        >
-          <h2 className="text-xl font-semibold text-brand-gold">Menu</h2>
-          <p className="mt-2 text-brand-cream/70">Add, edit, hide, or feature dishes.</p>
-        </Link>
-
-        <Link
-          to="/admin/settings"
-          className="rounded-xl border border-brand-gold/20 bg-brand-card p-6 transition hover:border-brand-gold"
-        >
-          <h2 className="text-xl font-semibold text-brand-gold">Restaurant Settings</h2>
-          <p className="mt-2 text-brand-cream/70">Name, contact details, hours, and social links.</p>
-        </Link>
-
-<Link
-  to="/admin/offers"
-  className="rounded-xl border border-brand-gold/20 bg-brand-card p-6 transition hover:border-brand-gold"
->
-  <h2 className="text-xl font-semibold text-brand-gold">Special Offers</h2>
-  <p className="mt-2 text-brand-cream/70">Create, edit, or switch off promotions.</p>
-</Link>
-<Link
-  to="/admin/reservations"
-  className="rounded-xl border border-brand-gold/20 bg-brand-card p-6 transition hover:border-brand-gold"
->
-  <h2 className="text-xl font-semibold text-brand-gold">Reservations</h2>
-  <p className="mt-2 text-brand-cream/70">Confirm, reject, or cancel table requests.</p>
-</Link>
-
+        {cards.map((c) => (
+          <Link
+            key={c.to}
+            to={c.to}
+            className="rounded-xl border border-brand-gold/20 bg-brand-card p-6 transition hover:border-brand-gold"
+          >
+            <h2 className="text-xl font-semibold text-brand-gold">{c.title}</h2>
+            <p className="mt-2 text-brand-cream/70">{c.text}</p>
+          </Link>
+        ))}
       </div>
     </main>
   )
