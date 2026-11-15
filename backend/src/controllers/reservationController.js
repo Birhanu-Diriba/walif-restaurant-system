@@ -1,6 +1,7 @@
 import mongoose from 'mongoose'
 import Reservation from '../models/Reservation.js'
 import Settings from '../models/Settings.js'
+import { mailConfigured, sendMail } from '../utils/mailer.js'
 
 const TZ = 'Africa/Addis_Ababa'
 
@@ -90,6 +91,20 @@ export async function createReservation(req, res, next) {
     }
 
     const reservation = await Reservation.create({ name, phone, email, date: cleanDate, time: cleanTime, guests: people, notes })
+
+    // Notify the owner by email. Never block or fail the customer's request because of it.
+    if (mailConfigured() && process.env.NOTIFY_EMAIL) {
+      sendMail({
+        to: process.env.NOTIFY_EMAIL,
+        subject: `New reservation request ${reservation.reference}`,
+        text:
+          `${reservation.name} (${reservation.phone}) requests a table for ` +
+          `${reservation.guests} on ${reservation.date} at ${reservation.time}.\n` +
+          (reservation.notes ? `Notes: ${reservation.notes}\n` : '') +
+          `Status: pending. Open the dashboard to confirm or reject.`,
+        replyTo: reservation.email || undefined,
+      }).catch((err) => console.error('Reservation email failed:', err.message))
+    }
 
     res.status(201).json({
       message: 'Request received. This is not a confirmed booking yet. The restaurant will contact you to confirm.',
