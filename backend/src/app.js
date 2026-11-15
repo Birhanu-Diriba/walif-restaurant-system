@@ -8,8 +8,9 @@ import settingsRoutes from './routes/settingsRoutes.js'
 import promotionRoutes from './routes/promotionRoutes.js'
 import reservationRoutes from './routes/reservationRoutes.js'
 import contactRoutes from './routes/contactRoutes.js'
+import helmet from 'helmet'
 const app = express()
-
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }))
 app.use(cors({ origin: process.env.CLIENT_URL }))
 app.use(express.json())
 app.use('/api/upload', uploadRoutes)

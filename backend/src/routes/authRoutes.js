@@ -1,12 +1,22 @@
-
 import { Router } from 'express'
+import rateLimit from 'express-rate-limit'
 import { login } from '../controllers/authController.js'
 import { protect } from '../middleware/auth.js'
 
+// 5 failed logins per IP per 15 minutes. Successful logins are not counted.
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  skipSuccessfulRequests: true,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: 'Too many login attempts. Please try again in 15 minutes.' },
+})
+
 const router = Router()
 
-// Public login
-router.post('/login', login)
+// Public login, protected by the rate limiter
+router.post('/login', loginLimiter, login)
 
 // Get logged-in user
 router.get('/me', protect, (req, res) => {
