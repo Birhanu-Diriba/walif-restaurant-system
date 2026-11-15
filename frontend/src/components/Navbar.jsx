@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { useSettings } from '../context/SettingsContext'
+import { useAuth } from '../context/AuthContext'
 import ThemeSwitcher from './ThemeSwitcher'
 
 const links = [
@@ -11,12 +12,20 @@ const links = [
 
 function Navbar() {
   const restaurant = useSettings()
+  const { token } = useAuth()
   const [open, setOpen] = useState(false)
+
+  // Logged in: go to the dashboard. Otherwise: the login page.
+  const adminTo = token ? '/admin' : '/admin/login'
+  const adminLabel = token ? 'Dashboard' : 'Login'
 
   const linkClass = ({ isActive }) =>
     `transition hover:text-brand-gold ${
       isActive ? 'text-brand-gold' : 'text-brand-cream'
     }`
+
+  const adminClass =
+    'rounded-lg border border-brand-gold/40 px-3 py-1 text-sm text-brand-gold transition hover:bg-brand-gold hover:text-brand-dark'
 
   return (
     <header className="sticky top-0 z-50 border-b border-brand-gold/20 bg-brand-dark/95 backdrop-blur">
@@ -44,6 +53,10 @@ function Navbar() {
           </Link>
 
           <ThemeSwitcher />
+
+          <Link to={adminTo} className={adminClass}>
+            {adminLabel}
+          </Link>
         </div>
 
         {/* Hamburger button (phones) */}
@@ -82,6 +95,10 @@ function Navbar() {
           </Link>
 
           <ThemeSwitcher />
+
+          <Link to={adminTo} onClick={() => setOpen(false)} className={`${adminClass} text-center`}>
+            {adminLabel}
+          </Link>
         </div>
       )}
     </header>
