@@ -7,7 +7,7 @@ import uploadRoutes from './routes/uploadRoutes.js'
 import settingsRoutes from './routes/settingsRoutes.js'
 import promotionRoutes from './routes/promotionRoutes.js'
 import reservationRoutes from './routes/reservationRoutes.js'
-
+import contactRoutes from './routes/contactRoutes.js'
 const app = express()
 
 app.use(cors({ origin: process.env.CLIENT_URL }))
@@ -25,6 +25,7 @@ app.use('/api/auth', authRoutes)
 
 app.use('/api/promotions', promotionRoutes)
 app.use('/api/reservations', reservationRoutes)
+app.use('/api/contact', contactRoutes)
 // These two MUST come last.
 app.use(notFound)
 app.use(errorHandler)
