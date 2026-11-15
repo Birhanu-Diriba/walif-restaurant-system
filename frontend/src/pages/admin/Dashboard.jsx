@@ -5,7 +5,10 @@ const cards = [
   { to: '/admin/reservations', title: 'Reservations', text: 'Confirm, reject, or cancel table requests.' },
   { to: '/admin/menu', title: 'Menu', text: 'Add, edit, hide, or feature dishes.' },
   { to: '/admin/offers', title: 'Special Offers', text: 'Create, edit, or switch off promotions.' },
+ 
+ 
   { to: '/admin/settings', title: 'Restaurant Settings', text: 'Name, contact details, hours, and social links.' },
+{ to: '/admin/messages', title: 'Messages', text: 'Read messages from the contact form.' },
 ]
 
 function Dashboard() {

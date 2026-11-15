@@ -122,3 +122,23 @@ export async function uploadImage(token, file) {
   if (!response.ok) throw new Error(data.message || 'Upload failed')
   return data.url
 }
+
+export async function sendContactMessage(data) {
+  let response
+  try {
+    response = await fetch(`${API_URL}/api/contact`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    })
+  } catch {
+    throw new Error('Cannot reach the server. Please call us instead.')
+  }
+  const result = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(result.message || 'Could not send the message')
+  return result
+}
+
+export const fetchMessages = (token) => authRequest('/api/contact', 'GET', token)
+export const setMessageRead = (token, id, read) =>
+  authRequest(`/api/contact/${id}/read`, 'PATCH', token, { read })

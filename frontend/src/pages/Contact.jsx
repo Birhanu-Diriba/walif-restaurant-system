@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useSettings } from '../context/SettingsContext'
 import { formatTime } from '../utils/hours'
 import SocialLinks from '../components/SocialLinks'
+import { sendContactMessage } from '../services/api'
 
 // Accepts common Ethiopian formats: +251911000000, 0911000000, 0911 000 000, 911000000.
 function isValidEthiopianPhone(value) {
@@ -9,11 +10,15 @@ function isValidEthiopianPhone(value) {
   return /^(\+251|251|0)?[79]\d{8}$/.test(digits)
 }
 
+const emptyForm = { name: '', phone: '', email: '', message: '' }
+
 function Contact() {
   const restaurant = useSettings()
-  const [form, setForm] = useState({ name: '', phone: '', email: '', message: '' })
+  const [form, setForm] = useState(emptyForm)
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [serverError, setServerError] = useState('')
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value })
@@ -34,12 +39,24 @@ function Contact() {
     return found
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
+    setServerError('')
+    setSubmitted(false)
     const found = validate()
     setErrors(found)
-    setSubmitted(Object.keys(found).length === 0)
-    // Phase 6: send the form to the backend here.
+    if (Object.keys(found).length > 0) return
+
+    setSending(true)
+    try {
+      await sendContactMessage(form)
+      setSubmitted(true)
+      setForm(emptyForm)
+    } catch (err) {
+      setServerError(err.message)
+    } finally {
+      setSending(false)
+    }
   }
 
   const inputClass =
@@ -88,10 +105,6 @@ function Contact() {
         <form onSubmit={handleSubmit} noValidate className="rounded-xl border border-brand-gold/20 bg-brand-card p-6">
           <h2 className="text-xl font-semibold text-brand-gold">Send a Message</h2>
 
-          <p className="mt-2 rounded-lg border border-brand-gold/30 bg-brand-dark p-3 text-sm text-brand-cream/80">
-            Demo form: messages are not delivered yet. Please call us for now.
-          </p>
-
           <div className="mt-4">
             <label htmlFor="name">Name</label>
             <input id="name" name="name" value={form.name} onChange={handleChange} className={inputClass} />
@@ -118,14 +131,18 @@ function Contact() {
 
           <button
             type="submit"
-            className="mt-6 w-full rounded-lg bg-brand-gold px-6 py-3 font-semibold text-brand-dark transition hover:bg-brand-gold-light"
+            disabled={sending}
+            className="mt-6 w-full rounded-lg bg-brand-gold px-6 py-3 font-semibold text-brand-dark transition hover:bg-brand-gold-light disabled:opacity-60"
           >
-            Send Message
+            {sending ? 'Sending...' : 'Send Message'}
           </button>
 
+          {serverError && (
+            <p className="mt-4 rounded-lg border border-brand-red/50 p-3 text-sm" role="alert">{serverError}</p>
+          )}
           {submitted && (
-            <p className="mt-4 rounded-lg bg-brand-card p-3 text-sm text-brand-cream" role="status">
-              Form checked successfully. Sending is not connected yet, so this message was not delivered.
+            <p className="mt-4 rounded-lg border border-brand-green/50 p-3 text-sm" role="status">
+              Thank you. Your message has been received. We will get back to you.
             </p>
           )}
         </form>

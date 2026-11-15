@@ -12,6 +12,7 @@ import MenuForm from './pages/admin/MenuForm'
 import SettingsForm from './pages/admin/SettingsForm'
 import PromotionsManager from './pages/admin/PromotionsManager'
 import ReservationsManager from './pages/admin/ReservationsManager'
+import MessagesManager from './pages/admin/MessagesManager'
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
         <Route path="/admin/settings" element={<SettingsForm />} />
         <Route path="/admin/offers" element={<PromotionsManager />} />
         <Route path="/admin/reservations" element={<ReservationsManager />} />
+        <Route path="/admin/messages" element={<MessagesManager />} />
       </Route>
     </Routes>
   )
