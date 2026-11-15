@@ -9,8 +9,8 @@
   --color-brand-cream: var(--c-cream, #f7efe3);
   --color-brand-red: var(--c-red, #b3261e);
   --color-brand-green: var(--c-green, #2f7d4f);
-
-  --font-display: "Playfair Display", Georgia, serif;
+--font-display: "Playfair Display", "Noto Serif Ethiopic", Georgia, serif;
+  
 }
 
 /* B: Emerald & Gold */
@@ -60,6 +60,7 @@
 body {
   background-color: var(--color-brand-dark);
   color: var(--color-brand-cream);
+  font-family: system-ui, "Noto Sans Ethiopic", sans-serif;
 }
 
 h1, h2, h3 {
