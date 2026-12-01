@@ -34,7 +34,7 @@ function Footer() {
           <ul className="mt-2 space-y-1 text-brand-cream/80">
             {restaurant.hours.map((h) => (
               <li key={h.day}>
-                {h.label}: {h.closed ? t('common.closed') : `${formatTime(h.open)} - ${formatTime(h.close)}`}
+                {t(`day.${h.day}`)}: {h.closed ? t('common.closed') : `${formatTime(h.open)} - ${formatTime(h.close)}`}
               </li>
             ))}
           </ul>

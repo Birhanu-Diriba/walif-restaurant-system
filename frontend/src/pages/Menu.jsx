@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react'
 import FoodCard from '../components/FoodCard'
 import { fetchMenuItems } from '../services/api'
+import { useLanguage } from '../context/LanguageContext'
 
 function Menu() {
+  const { t } = useLanguage()
   const [menuItems, setMenuItems] = useState([])
-  const [status, setStatus] = useState('loading') // 'loading' | 'error' | 'ready'
-  const [selectedCategory, setSelectedCategory] = useState('All')
+  const [status, setStatus] = useState('loading')
+  const [selectedCategory, setSelectedCategory] = useState('All') // internal value, never translated
   const [search, setSearch] = useState('')
 
-  // Runs once when the page opens: ask the backend for the dishes.
   useEffect(() => {
     fetchMenuItems()
       .then((data) => {
@@ -19,6 +20,13 @@ function Menu() {
   }, [])
 
   const categories = ['All', ...new Set(menuItems.map((item) => item.category))]
+
+  // Shows the translated category name, or the database name if there is no translation.
+  function categoryLabel(c) {
+    if (c === 'All') return t('menu.all')
+    const key = `cat.${c}`
+    return t(key) === key ? c : t(key)
+  }
 
   const visibleItems = menuItems.filter((item) => {
     const matchesCategory = selectedCategory === 'All' || item.category === selectedCategory
@@ -32,29 +40,27 @@ function Menu() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="text-4xl font-bold text-brand-gold">Our Menu</h1>
-      <p className="mt-2 text-brand-cream/70">Sample prices (ETB). The owner can edit these.</p>
+      <h1 className="text-4xl font-bold text-brand-gold">{t('menu.title')}</h1>
+      <p className="mt-2 text-brand-cream/70">{t('menu.note')}</p>
 
-      {status === 'loading' && (
-        <p className="mt-10 text-brand-cream/70" role="status">Loading the menu...</p>
-      )}
+      {status === 'loading' && <p className="mt-10 text-brand-cream/70" role="status">{t('menu.loading')}</p>}
 
       {status === 'error' && (
         <p className="mt-10 rounded-lg border border-brand-red/50 bg-brand-card p-6 text-center text-brand-cream" role="alert">
-          Sorry, we could not load the menu right now. Please try again later or call us.
+          {t('menu.error')}
         </p>
       )}
 
       {status === 'ready' && (
         <>
           <div className="mt-8">
-            <label htmlFor="menu-search" className="sr-only">Search the menu</label>
+            <label htmlFor="menu-search" className="sr-only">{t('menu.search')}</label>
             <input
               id="menu-search"
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search dishes, e.g. wat, tibs, coffee..."
+              placeholder={t('menu.placeholder')}
               className="w-full rounded-lg border border-brand-gold/30 bg-brand-card px-4 py-3 text-brand-cream placeholder:text-brand-cream/50 focus:border-brand-gold focus:outline-none"
             />
           </div>
@@ -72,7 +78,7 @@ function Menu() {
                     : 'border-brand-gold/40 text-brand-gold hover:bg-brand-gold/10'
                 }`}
               >
-                {category}
+                {categoryLabel(category)}
               </button>
             ))}
           </div>
@@ -85,7 +91,7 @@ function Menu() {
             </div>
           ) : (
             <p className="mt-10 rounded-lg border border-brand-gold/20 bg-brand-card p-6 text-center text-brand-cream/70">
-              No dishes found. Try a different word or choose another category.
+              {t('menu.none')}
             </p>
           )}
         </>
