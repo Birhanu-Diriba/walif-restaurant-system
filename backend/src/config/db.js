@@ -1,15 +1,30 @@
+
 import mongoose from 'mongoose'
 
-// Opens the connection to MongoDB using the address stored in .env.
+let connectionPromise = null
+
 export async function connectDB() {
   const uri = process.env.MONGODB_URI
 
-  // Fail early with a clear message if the setting is missing.
   if (!uri) {
-    throw new Error('MONGODB_URI is missing from backend/.env')
+    throw new Error('MONGODB_URI is missing')
   }
 
-  const conn = await mongoose.connect(uri)
-  // Log only the host and database name, never the password.
-  console.log(`MongoDB connected: ${conn.connection.host} / ${conn.connection.name}`)
+  // Reuse an existing MongoDB connection.
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection
+  }
+
+  // Reuse an ongoing connection attempt.
+  if (mongoose.connection.readyState === 2 && connectionPromise) {
+    return connectionPromise
+  }
+
+  // Create a new connection.
+  connectionPromise = mongoose.connect(uri).catch((error) => {
+    connectionPromise = null
+    throw error
+  })
+
+  return connectionPromise
 }
