@@ -10,7 +10,7 @@ export async function connectDB() {
     throw new Error('MONGODB_URI is missing')
   }
 
-  // Reuse an existing MongoDB connection.
+  // Reuse an existing connection.
   if (mongoose.connection.readyState === 1) {
     return mongoose.connection
   }
@@ -20,8 +20,30 @@ export async function connectDB() {
     return connectionPromise
   }
 
-  // Create a new connection.
   connectionPromise = mongoose.connect(uri).catch((error) => {
+    // Collect individual server errors without exposing credentials.
+    const serverEntries = error?.reason?.servers
+      ? Array.from(error.reason.servers.entries())
+      : []
+
+    const serverDiagnostics = serverEntries.map(([host, server]) => ({
+      host,
+      serverType: server.type,
+      errorName: server.error?.name || null,
+      errorCode: server.error?.code || null,
+      errorMessage: server.error?.message || null
+    }))
+
+    console.error(
+      'MongoDB connection diagnostics:',
+      JSON.stringify({
+        errorName: error.name,
+        errorMessage: error.message,
+        topologyType: error.reason?.type,
+        servers: serverDiagnostics
+      }, null, 2)
+    )
+
     connectionPromise = null
     throw error
   })
